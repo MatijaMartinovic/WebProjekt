@@ -9,7 +9,7 @@ app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret")  # change 
 app.config["MONGO_URI"] = os.environ.get("MONGO_URI", "mongodb://localhost:27017/flaskapp")
 
 mongo = PyMongo(app)
-services_coll = mongo.db.services
+services_coll = mongo.db.services #type: ignore
 
 # Home - list services with optional search
 @app.route("/")
