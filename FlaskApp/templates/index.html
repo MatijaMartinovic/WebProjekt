@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Services</h3>
+  <form class="d-flex" method="GET" action="{{ url_for('index') }}">
+    <input name="q" class="form-control me-2" placeholder="Search services..." value="{{ q }}">
+    <button class="btn btn-primary">Search</button>
+  </form>
+</div>
+
+<div class="row">
+  {% for s in services %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{ s.name }}</h5>
+        <p class="card-text text-muted">{{ s.category }} • {{ s.location }}</p>
+        <p class="card-text">{{ s.description[:140] ~ ('...' if s.description|length > 140 else '') }}</p>
+        <div class="d-flex justify-content-between align-items-center">
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('service_detail', id=s._id) }}">View</a>
+          <span class="fw-semibold">{{ s.price }} €</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+    <p>No services found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

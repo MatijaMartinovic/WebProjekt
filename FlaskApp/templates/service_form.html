@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ action }} Service</h3>
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Name</label>
+    <input name="name" class="form-control" required value="{{ service.name or '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Category</label>
+    <input name="category" class="form-control" value="{{ service.category or '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Provider</label>
+    <input name="provider" class="form-control" value="{{ service.provider or '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Location</label>
+    <input name="location" class="form-control" value="{{ service.location or '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Price (EUR)</label>
+    <input name="price" type="number" step="0.01" class="form-control" value="{{ service.price or 0 }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea name="description" rows="5" class="form-control">{{ service.description or '' }}</textarea>
+  </div>
+  <button class="btn btn-primary">{{ action }}</button>
+  <a class="btn btn-link" href="{{ url_for('index') }}">Cancel</a>
+</form>
+{% endblock %}
